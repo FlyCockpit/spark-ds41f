@@ -1,0 +1,32 @@
+{
+  "extends": {
+    "config": "config/cluster.json",
+    "shape": "tp2-direct"
+  },
+  "notes": "Two Sparks, 4 KiB kernel, no loop. Same sizing as tp2-loop: 8 sequences, 5.5 GiB KV.",
+  "unset": [
+    "glp"
+  ],
+  "set": {
+    "host": {
+      "kernel": {
+        "release": "7.0.0-1019-nvidia",
+        "page_size": 4096,
+        "memory_saver_required": false
+      }
+    },
+    "deployment": {
+      "path": "{home}/projects/spark-ds41f-loop",
+      "repository": "https://github.com/FlyCockpit/spark-ds41f.git",
+      "branch": "loop"
+    },
+    "speculative": {
+      "adaptive_verification_row_cost": 0.1
+    }
+  },
+  "serve_options": {
+    "--max-num-seqs": "8",
+    "--kv-cache-memory-bytes": "5905580032",
+    "--long-prefill-token-threshold": "8128"
+  }
+}

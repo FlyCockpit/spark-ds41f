@@ -1,0 +1,4 @@
+Metadata-Version: 2.1
+Name: ds41-loop
+Version: 0.1.0
+Summary: Recurrent-depth loop plugin for DeepSeek-V4.1-Flash on spark-ds41f (TileLang)

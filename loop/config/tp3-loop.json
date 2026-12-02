@@ -1,0 +1,42 @@
+{
+  "extends": {
+    "config": "loop/config/tp3-stock.json"
+  },
+  "notes": "Three Sparks, R5-A@300 loop adapter at depth 2.",
+  "set": {
+    "environment": {
+      "VLLM_PLUGINS": "ds41_loop",
+      "DS41_LOOP_DIR": "/adapters/r5a-000300",
+      "DS41_LOOP_DEPTH": "2"
+    },
+    "container": {
+      "mounts": [
+        [
+          "{checkout}/cache",
+          "/cache",
+          "rw"
+        ],
+        [
+          "{checkout}/loop/ds41_loop",
+          "/usr/local/lib/python3.12/dist-packages/ds41_loop",
+          "ro"
+        ],
+        [
+          "{checkout}/loop/ds41_loop-0.1.0.dist-info",
+          "/usr/local/lib/python3.12/dist-packages/ds41_loop-0.1.0.dist-info",
+          "ro"
+        ],
+        [
+          "{home}/models/dsv41-loop/vllm_loop/dsv41_loop",
+          "/usr/local/lib/python3.12/dist-packages/dsv41_loop",
+          "ro"
+        ],
+        [
+          "{home}/models/dsv41-loop/checkpoints",
+          "/adapters",
+          "ro"
+        ]
+      ]
+    }
+  }
+}
